@@ -1,5 +1,12 @@
-const CACHE_NAME = 'iceland-trip-v64';
+const CACHE_NAME = 'iceland-trip-v64-markets';
 const APP_SHELL = [
+  './assets/web-images/market-0210-bfe6a4ff59.jpg',
+  './assets/web-images/market-0203-0401f7c770.jpg',
+  './assets/web-images/market-0206-07-8d80aa2625.jpg',
+  './assets/web-images/market-0209-69dcc35038.jpg',
+  './assets/web-images/market-0204-2ce33bcb37.jpg',
+  './assets/web-images/market-0205-afbde529fa.jpg',
+  './assets/web-images/market-0211-8274972013.jpg',
   './assets/travel-guides.js?v=64',
   './assets/travel-guides.js',
   './assets/travel-guides.css?v=64',
