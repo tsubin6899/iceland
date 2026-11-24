@@ -1,5 +1,6 @@
-const CACHE_NAME = 'iceland-trip-v64-markets';
+const CACHE_NAME = 'iceland-trip-v64-parking-20261124';
 const APP_SHELL = [
+  './assets/images/parking-reference-20261124.jpg',
   './assets/web-images/market-0210-bfe6a4ff59.jpg',
   './assets/web-images/market-0203-0401f7c770.jpg',
   './assets/web-images/market-0206-07-8d80aa2625.jpg',
