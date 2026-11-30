@@ -210,11 +210,17 @@ const routeCities = [...new Set(trip.days.map(day => day.city).filter(Boolean))]
 const route = $('#route');
 if (route) route.innerHTML = routeCities.map(city => `<span>${city}</span>`).join('');
 
+function getTripDayForDate(days, now = new Date()) {
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  return days.find(day => day.items.some(item => String(item.日期 || '').slice(0, 10) === today));
+}
+const initialTripDay = getTripDayForDate(trip.days);
+const initialTimelineFilter = initialTripDay?.day || '全部';
 $('#dayFilters').innerHTML = ['全部', ...trip.days.map(day => day.day)].map((value, index) => {
   const day = trip.days.find(item => item.day === value);
   const label = value === '全部' ? '全部日期' : `${day.date}`;
   const sub = value === '全部' ? 'All Days' : day.day;
-  return `<button class="${index === 0 ? 'active' : ''}" data-filter="${value}"><strong>${label}</strong><small>${sub}</small></button>`;
+  return `<button class="${value === initialTimelineFilter ? 'active' : ''}" data-filter="${value}"><strong>${label}</strong><small>${sub}</small></button>`;
 }).join('');
 
 function renderTimeline(filter='全部') {
@@ -225,7 +231,7 @@ function renderTimeline(filter='全部') {
     return `<article class="day"><div class="day__label"><strong>${day.day}</strong><span>${day.date}</span><small>${day.city || ''}</small></div><div class="day__items">${items.map(item => `<section class="event"><img class="event__image" src="${item.imageUrl || fallbackImage}" alt="${item.displayTitle || item.行程 || '行程照片'}" loading="lazy"${fallbackAttr}><time>${item.displayTime || ''}</time><span class="pill ${typeClass(item.性質,item.行程)}">${item.性質 || ''}</span><div><h3>${item.displayTitle || item.行程 || ''}</h3><p>${item.說明 || ''}</p>${item.冬季狀況 ? `<p><strong>冬季：</strong>${item.冬季狀況}</p>` : ''}${catalogInline(item.catalog)}${droneInline(item.drone)}</div>${item['Google Map位置'] ? `<a class="map" href="${item['Google Map位置']}" target="_blank" rel="noreferrer">Map</a>` : ''}</section>`).join('')}</div></article>`;
   }).join('');
 }
-renderTimeline();
+renderTimeline(initialTimelineFilter);
 document.querySelectorAll('#dayFilters button').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('#dayFilters button').forEach(item => item.classList.remove('active'));
   button.classList.add('active');
@@ -312,6 +318,39 @@ if (location.hash) {
     showTab(requestedTab, false);
   }
 }
+
+function openTodayItinerary() {
+  showTab('timeline', false);
+  requestAnimationFrame(() => {
+    $('#dayFilters').scrollIntoView({behavior: 'instant', block: 'start'});
+    $('#dayFilters button.active')?.scrollIntoView({behavior: 'instant', block: 'nearest', inline: 'center'});
+    const headerHeight = $('.fixed-head')?.getBoundingClientRect().height || 0;
+    window.scrollTo({top: $('#dayFilters').getBoundingClientRect().top + window.scrollY - headerHeight - 16, behavior: 'instant'});
+  });
+}
+if (initialTripDay && (!location.hash || location.hash === '#timeline')) {
+  if (document.readyState === 'complete') openTodayItinerary();
+  else window.addEventListener('load', () => {
+    if ($('#timeline').classList.contains('active')) openTodayItinerary();
+  }, {once: true});
+}
+
+let lastHomeCalendarDate = new Date().toDateString();
+function refreshTodayOnReturn() {
+  if (document.hidden) return;
+  const now = new Date();
+  const today = now.toDateString();
+  if (today === lastHomeCalendarDate) return;
+  lastHomeCalendarDate = today;
+  if (!$('#timeline').classList.contains('active')) return;
+  const day = getTripDayForDate(trip.days, now);
+  const filter = day?.day || '全部';
+  document.querySelectorAll('#dayFilters button').forEach(button => button.classList.toggle('active', button.dataset.filter === filter));
+  renderTimeline(filter);
+  if (day) openTodayItinerary();
+}
+window.addEventListener('pageshow', refreshTodayOnReturn);
+document.addEventListener('visibilitychange', refreshTodayOnReturn);
 
 $('#stayGrid').innerHTML = trip.hotels.map((hotel, index) => `<article class="stay stay--${index % 4}"><div class="stay__image-wrap"><img class="stay__image" src="${hotel.imageUrl || fallbackImage}" alt="${escapeHtml(hotel.飯店名稱 || '住宿照片')}" loading="lazy"${fallbackAttr}><span class="stay__count">住宿 ${String(index + 1).padStart(2, '0')}</span></div><div class="stay__body"><p class="stay__eyebrow">${escapeHtml(hotel.城市 || '冰島住宿安排')}</p><h3>${escapeHtml(hotel.飯店名稱 || '住宿名稱未填')}</h3><div class="stay__dates"><span>入住</span><strong>${escapeHtml(hotel.入住日期顯示 || '')} ${escapeHtml(hotel.入住時間顯示 || '')}</strong><i>→</i><span>退房</span><strong>${escapeHtml(hotel.退房日期顯示 || '')} ${escapeHtml(hotel.退房時間顯示 || '')}</strong></div><p class="stay__address">${escapeHtml(hotel['住宿地址'] || '')}</p><div class="meta"><span>${escapeHtml(hotel.房型 || '房型未填')}</span><span>${escapeHtml(hotel.訂房平台 || '平台未填')}</span><span>${escapeHtml(hotel.金額顯示 || '')}</span><span>${escapeHtml(hotel['入住人數'] || '')}</span><span class="stay__payment">付款：${escapeHtml(hotel['付款／收款'] || (hotel.已付款 === 'Yes' ? '已付款' : '未付款'))}</span></div><div class="stay__details"><p class="stay__rules"><strong>取消／退款</strong>${escapeHtml(hotel['取消／退款規則'] || hotel.免費取消時間 || '依訂單條款')}</p>${hotel.額外說明 ? `<p><strong>補充</strong>${escapeHtml(hotel.額外說明)}</p>` : ''}${hotel['訂單編號'] ? `<p class="stay__booking"><strong>訂單編號</strong>${escapeHtml(hotel['訂單編號'])}</p>` : ''}</div>${hotel['Google Map位置'] ? `<a class="map stay__map" href="${hotel['Google Map位置']}" target="_blank" rel="noreferrer">查看 Google Map <span aria-hidden="true">↗</span></a>` : ''}</div></article>`).join('');
 
