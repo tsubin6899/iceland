@@ -17,3 +17,6 @@
 
 /* fuel-budget */
 .fuel-budget{background:#fff2dc!important;color:#634314}.fuel-budget .parking-budget__reserve{border-color:#d8b67d}.fuel-budget .source{font-size:.85rem;overflow-wrap:anywhere;line-height:1.9}
+
+/* food-budget */
+.food-budget{background:#eef0fa!important;color:#333a67}.food-budget .parking-budget__reserve{border-color:#bec3df}.food-budget__split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.food-budget h4{margin:24px 0 8px}.food-budget .source{overflow-wrap:anywhere;line-height:1.9}@media(max-width:700px){.food-budget__split{grid-template-columns:1fr;gap:0}}
