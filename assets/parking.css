@@ -1,0 +1,13 @@
+/* Parking source confidence follows existing itinerary colors. */
+.parking-info{margin:16px 0;padding:16px;background:#e7f1ef;color:#153e38;border:1px solid #a9c8c1;font-size:.9rem;line-height:1.75;overflow-wrap:anywhere}
+.parking-info--community{background:#fff2dc;color:#634314;border-color:#d8b67d}
+.parking-info__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.parking-info__head>strong{font-size:1rem}.parking-info__head>span{font-size:.76rem;font-weight:700}
+.parking-info p{color:inherit!important;margin:7px 0!important;max-width:72ch}
+.parking-info .parking-info__price{font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums}
+.parking-info details{margin-top:10px;border-top:1px solid currentColor;padding-top:7px}
+.parking-info summary{cursor:pointer;font-weight:700;padding:4px 0;min-height:34px}
+.parking-info__date{font-size:.78rem}.parking-info__sources{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.parking-info a{text-decoration:underline;text-underline-offset:3px;font-weight:700;padding:4px 0}
+.parking-info a:focus-visible,.parking-info summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:600px){.parking-info{padding:13px}.parking-info__head{align-items:flex-start}.parking-info__head>span{font-size:.73rem}}
