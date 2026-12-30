@@ -14,3 +14,6 @@
 
 /* parking-budget */
 .parking-budget{margin:24px 0;background:#e7f1ef!important;color:#153e38}.parking-budget h3{margin:0 0 12px}.parking-budget p{max-width:75ch}.parking-budget__total{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;font-variant-numeric:tabular-nums}.parking-budget__total>strong{font-size:1.3rem}.parking-budget__reserve{padding:14px 0;border-top:1px solid #a9c8c1;border-bottom:1px solid #a9c8c1}.parking-budget summary{cursor:pointer;font-weight:700;min-height:44px;padding:8px 0}.parking-budget__table{min-width:760px}.parking-budget__table td,.parking-budget__table th{vertical-align:top}.parking-budget__table td:nth-child(3),.parking-budget__table td:nth-child(4){white-space:nowrap;font-variant-numeric:tabular-nums}.parking-budget__table td:last-child{min-width:300px}.parking-budget a{text-decoration:underline;text-underline-offset:3px}.parking-budget :focus-visible{outline:2px solid currentColor;outline-offset:3px}.parking-budget li{margin:10px 0}.parking-budget caption{text-align:left;padding:12px 0;font-size:.85rem}
+
+/* fuel-budget */
+.fuel-budget{background:#fff2dc!important;color:#634314}.fuel-budget .parking-budget__reserve{border-color:#d8b67d}.fuel-budget .source{font-size:.85rem;overflow-wrap:anywhere;line-height:1.9}

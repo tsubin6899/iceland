@@ -137,7 +137,7 @@ function renderExpenses() {
     statusGrid.innerHTML = (expenses.paymentGroups || []).map(group => `<article class="payment-card"><div class="payment-card__head"><span>${escapeHtml(group.label)}</span><strong>${escapeHtml(group.amountDisplay || formatTwd(group.amount))}</strong><small>每人 ${escapeHtml(group.personalAmountDisplay || formatTwd(group.personalAmount))}</small></div><ul>${(group.items || []).map(item => `<li><b>${escapeHtml(item.category)}</b><span>${escapeHtml(item.amountDisplay || formatTwd(item.amount))}</span><em>${escapeHtml(item.note || item.source || '')}</em></li>`).join('')}</ul></article>`).join('');
   }
   $('#expenseTable').innerHTML = `<thead><tr><th>類別</th><th>狀態</th><th>金額</th><th>來源</th><th>備註</th></tr></thead><tbody>${expenses.categories.map(item => `<tr><td>${escapeHtml(item.category)}</td><td><span class="status-chip ${paymentStatusClass(item.status)}">${escapeHtml(item.status || '')}</span></td><td>${formatTwd(item.amount)}</td><td>${escapeHtml(item.source || '')}</td><td>${escapeHtml(item.note || '')}</td></tr>`).join('')}</tbody>`;
-  $('#expenseSource').textContent = `資料來源：${(expenses.sources || []).join('、')}。Notion 個人結算＋停車估算；停車費為每人預算，尚未付款。`;
+  $('#expenseSource').textContent = `資料來源：${(expenses.sources || []).join('、')}。Notion 個人結算＋停車／柴油估算；兩項為每人預算，尚未付款。`;
 }
 renderExpenses();
 
